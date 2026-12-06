@@ -1,11 +1,12 @@
 from fastapi import FastAPI
+from database import engine, Base
+from routers import trips
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Winter Backend Lab")
+app.include_router(trips.router)
 
 @app.get("/")
-def root():
-    return {"status": "running", "day": 1}
-
-@app.get("/square/{num}")
-def square(num: int):
-    return {"input": num, "square": num * num}
+def health_check():
+    return {"status": "online", "database": "connected"}

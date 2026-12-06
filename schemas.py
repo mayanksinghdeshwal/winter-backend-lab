@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 
 class TripCreate(BaseModel):
     origin: str = Field(..., min_length=2, max_length=50, example="PEC Sector 12")
@@ -7,5 +7,6 @@ class TripCreate(BaseModel):
     estimated_fare: float = Field(..., gt=0, example=450.0)
 
 class TripResponse(TripCreate):
+    model_config = ConfigDict(from_attributes=True)
     id: int
     fare_per_person: float
